@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/colorSurface">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:background="@color/colorTextSecondary"
+        android:layout_gravity="center"
+        ></View>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Log Fill-Up"
+        android:textColor="@color/colorOnBackground"
+        android:textStyle="bold"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        ></TextView>
+
+    <EditText
+        android:id="@+id/etLiters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="liters"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="#94A3B8"
+        android:layout_marginTop="8dp"
+        ></EditText>
+
+    <EditText
+        android:id="@+id/etCost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="cost"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="@color/colorTextSecondary"
+        android:layout_marginTop="8dp"
+        ></EditText>
+
+    <EditText
+        android:id="@+id/etOdometerKm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="odometer km"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="@color/colorTextSecondary"
+        android:layout_marginTop="8dp"
+        ></EditText>
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnSaveFuelLog"
+        android:text="Save"
+        android:backgroundTint="@color/colorPrimary"
+        ></com.google.android.material.button.MaterialButton>
+
+</LinearLayout>
+
+
+
+
