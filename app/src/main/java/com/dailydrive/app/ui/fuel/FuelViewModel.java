@@ -24,11 +24,16 @@ public class FuelViewModel extends ViewModel {
            public FuelViewModel(FuelRepository fuelRepository) {
                this.fuelRepository = fuelRepository;
                this.allEntries = fuelRepository.getAllEntries();
-               this.averageConsumption = new MutableLiveData<>();
-               this.averageConsumption.setValue(fuelRepository.getAverageConsumption());
+               this.averageConsumption = new MutableLiveData<>(0f);
                this.monthlyCost = new MutableLiveData<>(0f);
                this.sixMonthBarData = new MutableLiveData<>();
                this.monthlyEntryCount = new MutableLiveData<>(0);
+
+               new Thread(()->{ //get initial average consumption per 100 km
+                   float avg = fuelRepository.getAverageConsumption();
+                   this.averageConsumption.postValue(avg);
+               }).start();
+
 
                allEntries.observeForever(entries -> {
                    if (entries == null) return;
@@ -84,6 +89,7 @@ public class FuelViewModel extends ViewModel {
                        }
                    }
                    this.monthlyEntryCount.setValue(entryCount);
+
                });
            }
 
@@ -93,6 +99,10 @@ public class FuelViewModel extends ViewModel {
                FuelEntry fuelEntry = new FuelEntry(liters, cost, odometerKm,
                        System.currentTimeMillis(), false);
                this.fuelRepository.saveEntry(fuelEntry);
+               new Thread(()->{ //update average consumption per 100 km
+                   float avg = fuelRepository.getAverageConsumption();
+                   this.averageConsumption.postValue(avg);
+               }).start();
            }
 
 
