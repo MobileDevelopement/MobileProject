@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:paddingHorizontal="@dimen/screen_padding_horizontal"
+    android:paddingVertical="@dimen/screen_padding_vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ── Service status card ─────────────────────────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_16"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Status dot -->
+                    <View
+                        android:id="@+id/viewStatusDot"
+                        android:layout_width="@dimen/status_dot_size"
+                        android:layout_height="@dimen/status_dot_size"
+                        android:background="@drawable/bg_dot_gray"
+                        android:layout_marginEnd="@dimen/spacing_8" />
+
+                    <TextView
+                        android:id="@+id/tvServiceStatus"
+                        style="@style/TextAppearance.DailyDrive.TitleMedium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/colorOnBackground"
+                        tools:text="Service active" />
+
+                    <TextView
+                        android:id="@+id/tvUploadStatus"
+                        style="@style/TextAppearance.DailyDrive.LabelSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorAccent"
+                        tools:text="Idle" />
+                </LinearLayout>
+
+                <!-- Live G-force gauge -->
+                <TextView
+                    android:id="@+id/tvGForce"
+                    style="@style/TextAppearance.DailyDrive.DisplayLarge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingVertical="@dimen/spacing_16"
+                    android:textColor="@color/colorSuccess"
+                    android:fontFamily="monospace"
+                    tools:text="0.98 G" />
+
+                <TextView
+                    style="@style/TextAppearance.DailyDrive.LabelSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="LIVE ACCELEROMETER"
+                    android:textColor="@color/colorTextSecondary"
+                    android:letterSpacing="0.1" />
+
+                <!-- Toggle button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggleService"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_16"
+                    android:text="@string/start_detector"
+                    android:textColor="@color/colorPrimary"
+                    app:strokeColor="@color/colorPrimary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── TripSaver mode banner (hidden by default) ──────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardTripSaver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_16"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/colorWarning"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/card_padding">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_md"
+                    android:layout_height="@dimen/icon_size_md"
+                    android:layout_marginEnd="@dimen/spacing_8"
+                    android:src="@drawable/ic_battery_alert"
+                    app:tint="@color/colorBackground" />
+
+                <TextView
+                    style="@style/TextAppearance.DailyDrive.BodyMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trip_saver_active_message"
+                    android:textColor="@color/colorBackground" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Recent crash events ─────────────────────────────────────── -->
+        <TextView
+            style="@style/TextAppearance.DailyDrive.TitleLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_8"
+            android:text="@string/recent_events"
+            android:textColor="@color/colorOnBackground" />
+
+        <TextView
+            android:id="@+id/tvNoEvents"
+            style="@style/TextAppearance.DailyDrive.BodyMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingVertical="@dimen/spacing_32"
+            android:text="@string/no_crash_events"
+            android:textColor="@color/colorTextSecondary"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCrashEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_crash_event" />
+
+    </LinearLayout>
+</ScrollView>
