@@ -5,11 +5,16 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.finalproject.R;
 import com.example.finalproject.entity.MaintenanceReminder;
+import com.example.finalproject.entity.ReminderType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,15 +44,37 @@ public class MaintenanceAdapter extends RecyclerView.Adapter<MaintenanceAdapter.
         MaintenanceReminder reminder = list.get(position);
 
         holder.title.setText(reminder.getTitle());
-        holder.type.setText(reminder.getType().toString());
+        if(reminder.getType() == ReminderType.DATE_BASED){
 
-        if(reminder.getDueKm()!=null){
-
-            holder.value.setText("Due Km : "+reminder.getDueKm());
+            holder.type.setText("📅 Date Reminder");
 
         }else{
 
-            holder.value.setText("Date : "+reminder.getDueDateMillis());
+            holder.type.setText("🚗 KM Reminder");
+
+        }
+        if (reminder.getType() == ReminderType.KM_BASED) {
+
+            holder.value.setText("Due Km : " + reminder.getDueKm());
+
+        } else {
+
+            if (reminder.getDueDateMillis() != null) {
+
+                SimpleDateFormat format =
+                        new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+
+                String date = format.format(
+                        new Date(reminder.getDueDateMillis())
+                );
+
+                holder.value.setText("Date : " + date);
+
+            } else {
+
+                holder.value.setText("No Date");
+
+            }
 
         }
 
