@@ -8,6 +8,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import android.app.DatePickerDialog;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,13 +34,14 @@ public class MainActivity extends AppCompatActivity {
     EditText etTitle, etValue;
     Spinner spType;
 
-    Button btnSave,btnSync;
+    Button btnSave;
 
     RecyclerView recyclerView;
 
     MaintenanceAdapter adapter;
 
     AppDatabase database;
+    private long selectedDateMillis = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +60,6 @@ public class MainActivity extends AppCompatActivity {
         spType=findViewById(R.id.spType);
 
         btnSave=findViewById(R.id.btnSave);
-        btnSync=findViewById(R.id.btnSync);
 
         recyclerView=findViewById(R.id.recyclerView);
 
@@ -72,6 +77,41 @@ public class MainActivity extends AppCompatActivity {
                         items);
 
         spType.setAdapter(arrayAdapter);
+        spType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+
+                etValue.setText("");
+
+                if (position == 0) {
+
+                    etValue.setText("");
+                    etValue.setHint("Select Date");
+
+                    etValue.setFocusable(false);
+                    etValue.setFocusableInTouchMode(false);
+                    etValue.setClickable(true);
+
+                } else {
+
+                    etValue.setText("");
+                    etValue.setHint("Enter Kilometers");
+
+                    etValue.setFocusable(true);
+                    etValue.setFocusableInTouchMode(true);
+                    etValue.setClickable(true);
+
+                }
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+
+        });
         spType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
 
             @Override
@@ -102,11 +142,40 @@ public class MainActivity extends AppCompatActivity {
 
         btnSave.setOnClickListener(v -> saveReminder());
 
-        btnSync.setOnClickListener(v ->
+        etValue.setOnClickListener(v -> {
 
-                MaintenanceWorkHelper.enqueueSync(MainActivity.this)
+            if (spType.getSelectedItem().toString().equals("DATE_BASED")) {
 
-        );
+                if (spType.getSelectedItem().toString().equals("DATE_BASED")) {
+
+                    Calendar calendar = Calendar.getInstance();
+
+                    DatePickerDialog dialog = new DatePickerDialog(
+                            MainActivity.this,
+                            (view, year, month, dayOfMonth) -> {
+
+                                Calendar selected = Calendar.getInstance();
+
+                                selected.set(year, month, dayOfMonth, 9, 0, 0);
+
+                                selectedDateMillis = selected.getTimeInMillis();
+
+                                SimpleDateFormat format =
+                                        new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+
+                                etValue.setText(format.format(selected.getTime()));
+
+                            },
+                            calendar.get(Calendar.YEAR),
+                            calendar.get(Calendar.MONTH),
+                            calendar.get(Calendar.DAY_OF_MONTH)
+                    );
+
+                    dialog.show();
+
+                }
+
+            }});
 
     }
 
@@ -124,15 +193,11 @@ public class MainActivity extends AppCompatActivity {
 
             String value = etValue.getText().toString();
 
-            if(spType.getSelectedItem().toString().equals("DATE_BASED")){
+            if (spType.getSelectedItem().toString().equals("DATE_BASED")) {
 
                 type = ReminderType.DATE_BASED;
 
-                if(!value.isEmpty()){
-
-                    date = Long.parseLong(value);
-
-                }
+                date = selectedDateMillis;
 
             }else{
 
@@ -155,11 +220,11 @@ public class MainActivity extends AppCompatActivity {
                             0
                     );
 
-            long id=database.maintenanceDao().insert(reminder);
+            long id = database.maintenanceDao().insert(reminder);
 
-            reminder.setId((int)id);
+            reminder.setId((int) id);
 
-            if(type==ReminderType.DATE_BASED){
+            if(type == ReminderType.DATE_BASED){
 
                 runOnUiThread(() ->
                         MaintenanceAlarmScheduler.scheduleAlarm(
@@ -168,13 +233,14 @@ public class MainActivity extends AppCompatActivity {
 
             }
 
-            runOnUiThread(() ->
+// مباشرة بعد الحفظ اعمل OneTimeWorkRequest
+            runOnUiThread(() -> {
 
-                    MaintenanceWorkHelper.enqueueSync(MainActivity.this)
+                MaintenanceWorkHelper.enqueueSync(MainActivity.this);
 
-            );
+                loadData();
 
-            runOnUiThread(this::loadData);
+            });
 
         });
 
