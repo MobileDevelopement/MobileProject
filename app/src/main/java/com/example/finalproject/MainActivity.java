@@ -1,5 +1,6 @@
 package com.example.finalproject;
 
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -156,14 +157,39 @@ public class MainActivity extends AppCompatActivity {
 
                                 Calendar selected = Calendar.getInstance();
 
-                                selected.set(year, month, dayOfMonth, 9, 0, 0);
+                                TimePickerDialog timePickerDialog =
+                                        new TimePickerDialog(
+                                                MainActivity.this,
+                                                (timeView, hourOfDay, minute) -> {
 
-                                selectedDateMillis = selected.getTimeInMillis();
+                                                    selected.set(
+                                                            year,
+                                                            month,
+                                                            dayOfMonth,
+                                                            hourOfDay,
+                                                            minute,
+                                                            0
+                                                    );
 
-                                SimpleDateFormat format =
-                                        new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                                                    selectedDateMillis =
+                                                            selected.getTimeInMillis();
 
-                                etValue.setText(format.format(selected.getTime()));
+                                                    SimpleDateFormat format =
+                                                            new SimpleDateFormat(
+                                                                    "dd/MM/yyyy HH:mm",
+                                                                    Locale.getDefault());
+
+                                                    etValue.setText(
+                                                            format.format(selected.getTime())
+                                                    );
+
+                                                },
+                                                calendar.get(Calendar.HOUR_OF_DAY),
+                                                calendar.get(Calendar.MINUTE),
+                                                true
+                                        );
+
+                                timePickerDialog.show();
 
                             },
                             calendar.get(Calendar.YEAR),

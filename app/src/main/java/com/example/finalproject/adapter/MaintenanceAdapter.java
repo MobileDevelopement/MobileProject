@@ -63,7 +63,7 @@ public class MaintenanceAdapter extends RecyclerView.Adapter<MaintenanceAdapter.
             if (reminder.getDueDateMillis() != null) {
 
                 SimpleDateFormat format =
-                        new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                        new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
 
                 String date = format.format(
                         new Date(reminder.getDueDateMillis())
