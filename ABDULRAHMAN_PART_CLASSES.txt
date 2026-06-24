@@ -1,0 +1,40 @@
+Abdul Rahman part: ParkingLog + SmartParking Memory
+
+Main classes added for your part:
+
+1. app/src/main/java/com/dailydrive/app/data/local/entity/ParkingEntry.java
+   Room entity for parking locations. Stores latitude, longitude, accuracy, underground fallback flag, timestamp, sync flag, and learned label.
+
+2. app/src/main/java/com/dailydrive/app/data/local/dao/ParkingDao.java
+   Room DAO for parking insert, list, latest entry, unsynced entries, mark synced, and SmartParking label updates.
+
+3. app/src/main/java/com/dailydrive/app/data/repository/ParkingRepository.java
+   Repository layer for ParkingLog and SmartParking workers.
+
+4. app/src/main/java/com/dailydrive/app/receiver/BluetoothReceiver.java
+   BroadcastReceiver for android.bluetooth.device.action.ACL_DISCONNECTED. It enqueues ParkingLogWorker when the car Bluetooth disconnects.
+
+5. app/src/main/java/com/dailydrive/app/worker/ParkingLogWorker.java
+   OneTimeWorkRequest worker. Captures FusedLocationProvider last location, saves it offline in Room, and uses the underground fallback when GPS accuracy is weak.
+
+6. app/src/main/java/com/dailydrive/app/worker/ParkingUploadWorker.java
+   OneTimeWorkRequest worker with Wi-Fi/unmetered + charging constraints. Uploads unsynced parking entries and marks them synced.
+
+7. app/src/main/java/com/dailydrive/app/worker/SmartParkingWorker.java
+   PeriodicWorkRequest every 7 days. Clusters frequent parking locations, reverse-geocodes them, and labels them Home / Work / Mall / Frequent Place.
+
+8. app/src/main/java/com/dailydrive/app/util/ParkingLocationMemory.java
+   Helper that stores the last strong GPS fix so underground parking can fall back to the last reliable location.
+
+9. app/src/main/java/com/dailydrive/app/util/ParkingNotificationHelper.java
+   Notification helper for saved parking location and approximate underground fallback notifications.
+
+10. app/src/main/java/com/dailydrive/app/ui/parking/ParkingFragment.java
+    Simple demo UI for your feature. It shows the latest parking entry and lets you manually enqueue ParkingLogWorker or schedule SmartParking.
+
+Integration edits made only where needed:
+- AppDatabase.java includes ParkingEntry, FuelEntry, CrashEvent, and MaintenanceReminder.
+- ApiService.java includes crash upload and parking upload endpoints.
+- AndroidManifest.xml includes permissions and receivers/services for all merged parts.
+- WorkTags.java and AppConstants.java include unified constants for all features.
+- TripSaverManager.java was adjusted so ParkingLog remains active during TripSaver, matching the project description.

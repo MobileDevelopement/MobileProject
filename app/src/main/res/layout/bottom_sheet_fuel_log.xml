@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/colorSurface">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:background="@color/colorTextSecondary"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Log Fill-Up"
+        android:textColor="@color/colorOnBackground"
+        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.DailyDrive.TitleLarge"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/etLiters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Liters filled"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="@color/colorTextSecondary"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/etCost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Total cost (₪)"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="@color/colorTextSecondary"
+        android:layout_marginTop="8dp" />
+
+    <EditText
+        android:id="@+id/etOdometerKm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Current kilometer reading"
+        android:inputType="numberDecimal"
+        android:textColor="@color/colorOnBackground"
+        android:textColorHint="@color/colorTextSecondary"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:text="Enter the car's total kilometer reading at the time of refueling."
+        android:textAppearance="@style/TextAppearance.DailyDrive.BodyMedium"
+        android:textColor="@color/colorTextSecondary" />
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnSaveFuelLog"
+        android:text="Save"
+        android:backgroundTint="@color/colorPrimary" />
+
+</LinearLayout>

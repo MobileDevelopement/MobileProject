@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvCrashTitle"
+        style="@style/TextAppearance.DailyDrive.TitleLarge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Possible Crash Detected"
+        android:textColor="@color/colorError" />
+
+    <TextView
+        android:id="@+id/tvCrashMessage"
+        style="@style/TextAppearance.DailyDrive.BodyMedium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="DailyDrive detected a strong impact. If you are safe, press the button below."
+        android:textColor="@color/colorOnBackground" />
+
+    <TextView
+        android:id="@+id/tvCrashPeak"
+        style="@style/TextAppearance.DailyDrive.Mono"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Detected impact: 0.00 G"
+        android:textColor="@color/colorWarning" />
+
+    <TextView
+        android:id="@+id/tvCountdown"
+        style="@style/TextAppearance.DailyDrive.DisplayLarge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="20 seconds remaining"
+        android:textColor="@color/colorOnBackground" />
+
+    <Button
+        android:id="@+id/btnImOk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="@color/colorSuccess"
+        android:text="I’m OK"
+        android:textColor="@color/black" />
+
+</LinearLayout>

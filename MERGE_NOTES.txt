@@ -1,0 +1,15 @@
+DailyDrive Complete Merge Notes
+
+Included uploaded partner parts:
+- CrashDetector + TripSaver from MobileProject-feature-crash-tripsaver-fixed(1).zip
+- FuelTracker from MobileProject-fuel-feature(1).zip
+- MaintenanceReminder from MobileProject-Misk(1).zip, repackaged from com.example.finalproject to com.dailydrive.app
+
+Added Abdul Rahman part:
+- ParkingLog
+- SmartParking Memory
+
+Important:
+- I preserved partner feature logic and only changed integration points needed for a single app package and shared database.
+- Font files from the fuel project were not included in the output zip. The styles use system sans/monospace fonts instead.
+- I attempted to run Gradle, but the sandbox has no internet access and could not download the Gradle distribution from services.gradle.org. Open the project in Android Studio and let it sync Gradle normally.

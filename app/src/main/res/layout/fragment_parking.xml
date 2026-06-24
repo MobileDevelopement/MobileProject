@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp">
+
+        <!-- Short description -->
+        <TextView
+            style="@style/TextAppearance.DailyDrive.BodyMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save your car's location when you park, then open it on a map or get directions back to it later."
+            android:textColor="@color/colorTextSecondary" />
+
+        <!-- Status label (not a button) -->
+        <TextView
+            android:id="@+id/tvParkingStatus"
+            style="@style/TextAppearance.DailyDrive.LabelSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Status: Ready"
+            android:textColor="@color/colorTextSecondary" />
+
+        <!-- Primary action -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveParking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/colorPrimary"
+            android:text="Save Parking Now"
+            app:cornerRadius="14dp" />
+
+        <!-- Latest parking location -->
+        <TextView
+            style="@style/TextAppearance.DailyDrive.TitleLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Latest parking location"
+            android:textColor="@color/colorOnBackground" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@color/colorSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvLatestLabel"
+                    style="@style/TextAppearance.DailyDrive.TitleMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Latest parking"
+                    android:textColor="@color/colorOnBackground" />
+
+                <TextView
+                    android:id="@+id/tvLatestParking"
+                    style="@style/TextAppearance.DailyDrive.Mono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="No parking entries yet. Disconnect from car Bluetooth or tap Save Parking Now."
+                    android:textColor="@color/colorOnBackground" />
+
+                <TextView
+                    android:id="@+id/tvLatestApproxNote"
+                    style="@style/TextAppearance.DailyDrive.BodyMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Approximate location — underground parking detected"
+                    android:textColor="@color/colorWarning"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <LinearLayout
+                    android:id="@+id/latestActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLatestOpenMap"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Open Map"
+                        android:textColor="@color/colorPrimary"
+                        app:icon="@drawable/ic_map"
+                        app:iconTint="@color/colorPrimary"
+                        app:strokeColor="@color/colorPrimary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLatestDirections"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/colorPrimary"
+                        android:text="Directions"
+                        app:icon="@drawable/ic_directions"
+                        app:iconTint="@color/white" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- SmartParking -->
+        <TextView
+            style="@style/TextAppearance.DailyDrive.TitleLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="SmartParking memory"
+            android:textColor="@color/colorOnBackground" />
+
+        <TextView
+            style="@style/TextAppearance.DailyDrive.BodyMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="SmartParking analyzes your saved parking history weekly and labels repeated locations such as Home, Work, or Mall. It runs in the background — it is not a live map."
+            android:textColor="@color/colorTextSecondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRunSmartParking"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Start Weekly SmartParking Learning"
+            android:textColor="@color/colorPrimary"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/colorPrimary" />
+
+        <!-- Saved parking locations -->
+        <TextView
+            style="@style/TextAppearance.DailyDrive.TitleLarge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Saved parking locations"
+            android:textColor="@color/colorOnBackground" />
+
+        <TextView
+            android:id="@+id/tvNoSaved"
+            style="@style/TextAppearance.DailyDrive.BodyMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No saved locations yet."
+            android:textColor="@color/colorTextSecondary" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvParkingEntries"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_parking_entry" />
+
+    </LinearLayout>
+</ScrollView>

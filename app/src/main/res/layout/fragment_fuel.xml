@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp" >
+
+
+        <TextView
+            android:id="@+id/tvFuelTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fuel Tracker"
+            android:textColor="@color/colorOnBackground"
+            android:textStyle="bold"
+            android:textAppearance="@style/TextAppearance.DailyDrive.HeadlineMedium"
+            android:layout_marginTop="16dp"></TextView>
+
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="match_parent"
+            android:layout_height="87dp" />
+
+        <com.github.mikephil.charting.charts.BarChart
+             android:id="@+id/barChartFuel"
+             android:layout_height="150dp"
+             android:layout_width="match_parent"
+            android:layout_marginTop="16dp">
+
+        </com.github.mikephil.charting.charts.BarChart>
+
+
+        <View
+            android:id="@+id/view2"
+            android:layout_width="match_parent"
+            android:layout_height="73dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:cardElevation="0dp"
+            android:backgroundTint="@color/colorSurface"
+            app:cardCornerRadius="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvAverageValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="7.4L"
+                        android:textAlignment="center"
+                        android:textColor="@color/colorOnBackground"
+                        android:textSize="20sp"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.DisplayLarge"
+                        android:textStyle="bold"></TextView>
+
+                    <TextView
+                        android:id="@+id/tvAverageLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="avg/100km"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.LabelSmall"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textAlignment="center"></TextView>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvPriceValue"
+                        android:textColor="@color/colorOnBackground"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textAlignment="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.DisplayLarge"
+                        android:text="₪350"></TextView>
+
+                    <TextView
+                        android:id="@+id/tvPriceLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="this month"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.LabelSmall"
+                        android:textColor="@color/colorTextSecondary"
+                        android:textAlignment="center"></TextView>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLogValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="8 Logs"
+                        android:textColor="@color/colorOnBackground"
+                        android:textAlignment="center"
+                        android:textSize="20sp"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.DisplayLarge"
+                        android:textStyle="bold"></TextView>
+
+                    <TextView
+                        android:id="@+id/tvLogLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorTextSecondary"
+                        android:text="entries"
+                        android:textAppearance="@style/TextAppearance.DailyDrive.LabelSmall"
+                        android:textAlignment="center"></TextView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <View
+            android:id="@+id/view5"
+            android:layout_width="match_parent"
+            android:layout_height="28dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_marginTop="16dp"
+            android:id="@+id/btnLogFuel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:backgroundTint="@color/colorPrimary"
+            android:text="+ Log Fill-Up"
+            app:cornerRadius="15dp"></com.google.android.material.button.MaterialButton>
+
+    </LinearLayout>
+
+
+</ScrollView>
+

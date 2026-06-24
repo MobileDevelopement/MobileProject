@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">DailyDrive</string>
+    <string name="start_detector">Start Crash Detector</string>
+    <string name="stop_detector">Stop Crash Detector</string>
+    <string name="service_active">Detector active</string>
+    <string name="service_stopped">Detector stopped</string>
+    <string name="recent_events">Recent Events</string>
+    <string name="no_crash_events">No crash events recorded</string>
+    <string name="uploading">Uploading…</string>
+    <string name="upload_failed">Upload failed — will retry</string>
+    <string name="uploaded">Uploaded ✓</string>
+    <string name="queued">Upload queued</string>
+    <string name="idle">Upload idle</string>
+    <string name="no_gps">No GPS (underground)</string>
+    <string name="trip_saver_active_message">TripSaver active — non-essential workers paused to save battery. ParkingLog and CrashDetector remain active.</string>
+    <string name="maintenance_title">Maintenance Reminder</string>
+    <string name="save">Save Reminder</string>
+    <string name="sync">Sync Data</string>
+</resources>
